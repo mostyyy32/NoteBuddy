@@ -891,13 +891,33 @@ code {
 }
 
 .fb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 9px 15px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.fb-pill.fb-discord {
+  background: #5865F2;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.fb-pill.fb-discord:hover {
+  background: #4752c4;
+  color: #ffffff;
+}
+
+.fb-ic {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .fb-pill:hover {
