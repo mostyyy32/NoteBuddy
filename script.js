@@ -248,8 +248,9 @@
       if (!targetEl) return;
       e.preventDefault();
       measureScenes();
-      const m = sceneMetrics.get(targetEl);
-      targetScrollY = clamp(m ? m.top : targetEl.offsetTop, 0, maxScroll);
+      const docTop = targetEl.getBoundingClientRect().top + (window.scrollY || 0);
+      const navH = (nav && nav.offsetHeight) ? nav.offsetHeight + 12 : 76;
+      targetScrollY = clamp(id === 'hero' ? 0 : docTop - navH, 0, maxScroll);
       if (reducedMotion) {
         window.scrollTo(0, targetScrollY);
         releaseSmoothScroll();
