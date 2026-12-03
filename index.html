@@ -10,6 +10,7 @@
   <meta property="og:description" content="Ultra-smooth ink, smart shapes, Word-style PDF editing, and instant GitHub updates for Windows &amp; Android.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preload" as="image" href="assets/library-shot.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
@@ -33,10 +34,10 @@
 
   <main>
     <!-- SCENE 1: SUNSET-INDIGO MOUNTAIN HERO -->
-    <section class="scene hero-scene" id="hero">
+    <section class="scene hero-scene in-view" id="hero">
       <div class="stage" aria-hidden="true">
         <div class="sky-backdrop hero-sky"></div>
-        <div class="sun-glow" data-parallax="0.06"></div>
+        <div class="sun-glow" data-parallax="0.06"><div class="sun-orb"></div></div>
 
         <!-- Subtle stars & upper dusk -->
         <svg class="layer layer-stars" data-parallax="0.05" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -158,7 +159,7 @@
 
         <!-- Gentle Swaying Foreground Reeds / Grass -->
         <svg class="layer layer-reeds" data-parallax="0.38" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
-          <g fill="#0c0820">
+          <g class="reeds-sway" fill="#0c0820">
             <path d="M0 240 L0 165 Q22 185 45 240 Z"/>
             <path d="M30 240 Q42 150 62 120 Q56 178 72 240 Z"/>
             <path d="M120 240 Q138 165 155 135 Q148 188 165 240 Z"/>
@@ -291,7 +292,7 @@
               <span class="pill-tag accent">Smart Shape Snap</span>
             </div>
             <div class="shot-frame-sm">
-              <img src="assets/pen-studio-shot.png" alt="NoteBuddy SoftPaint Pen & Nib Studio" loading="lazy">
+              <img src="assets/pen-studio-shot.png" alt="NoteBuddy SoftPaint Pen &amp; Nib Studio" loading="lazy" decoding="async">
             </div>
             <p class="shot-caption">
               5 tactile pen nibs, Chisel &amp; Rounded highlighters, and instant geometry snapping with corner resize handles.
@@ -364,7 +365,7 @@
               <div class="chrome-title" id="mockupTitle">Studio Library &amp; Subjects</div>
             </div>
             <div class="mockup-screen">
-              <img id="mockupImg" src="assets/library-shot.jpg" alt="NoteBuddy Studio Interface Preview">
+              <img id="mockupImg" src="assets/library-shot.jpg" alt="NoteBuddy Studio Interface Preview" decoding="async">
             </div>
             <div class="mockup-foot" id="mockupDesc">
               Filter chips, custom themes, pinned notes, Grid/List sorting, and cozy study buddy.

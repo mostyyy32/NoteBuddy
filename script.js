@@ -100,83 +100,217 @@
     }
   }
 
-  // ===== Scroll-Driven 60fps Lerp Parallax + Subtle Mouse Tilt =====
+  // ===== Zero-Reflow 144Hz Smooth Scroll + Delta-Time GPU Parallax Engine =====
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nav = document.getElementById('siteNav');
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const sceneMetrics = new Map();
+  let vh = window.innerHeight || 900;
+  let vw = window.innerWidth || 1440;
+  let maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+
+  function measureScenes() {
+    vh = window.innerHeight || 900;
+    vw = window.innerWidth || 1440;
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+    for (let i = 0; i < scenes.length; i++) {
+      const sc = scenes[i];
+      sceneMetrics.set(sc, { top: sc.offsetTop, height: sc.offsetHeight });
+    }
+  }
+
   const parallaxLayers = Array.from(document.querySelectorAll('[data-parallax]')).map(el => ({
     el,
     speed: parseFloat(el.dataset.parallax) || 0.1,
-    section: el.closest('.scene')
+    section: el.closest('.scene'),
+    lastX: null,
+    lastY: null
   }));
 
-  let targetY = window.scrollY || 0;
-  let curY = targetY;
+  let targetScrollY = window.scrollY || 0;
+  let curScrollY = targetScrollY;
+  let drivingScroll = false;
+  let curParY = targetScrollY;
   let mx = 0;
   let my = 0;
   let curMx = 0;
   let curMy = 0;
   let raf = 0;
+  let lastNow = 0;
+  let navScrolled = null;
 
   const schedule = () => {
     if (!raf) raf = requestAnimationFrame(tick);
   };
 
-  function tick() {
+  function tick(now) {
     raf = 0;
-    const dy = targetY - curY;
-    const dmx = mx - curMx;
-    const dmy = my - curMy;
-    curY += dy * 0.1;
-    curMx += dmx * 0.08;
-    curMy += dmy * 0.08;
+    const dt = lastNow ? Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000)) : 1 / 144;
+    lastNow = now;
 
-    const vh = window.innerHeight || 900;
-    for (let i = 0; i < parallaxLayers.length; i++) {
-      const item = parallaxLayers[i];
-      if (!item.section) continue;
-      const rect = item.section.getBoundingClientRect();
-      if (rect.bottom < -120 || rect.top > vh + 120) continue;
-      const shiftY = -rect.top * item.speed;
-      const shiftX = curMx * item.speed * 28;
-      item.el.style.transform = `translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0)`;
+    if (drivingScroll) {
+      const sDiff = targetScrollY - curScrollY;
+      if (Math.abs(sDiff) < 0.45) {
+        curScrollY = targetScrollY;
+        drivingScroll = false;
+        window.scrollTo(0, curScrollY);
+      } else {
+        const sAlpha = 1 - Math.exp(-15 * dt);
+        curScrollY += sDiff * sAlpha;
+        window.scrollTo(0, curScrollY);
+      }
+    } else {
+      curScrollY = window.scrollY || 0;
+      targetScrollY = curScrollY;
     }
 
-    if (nav) nav.classList.toggle('scrolled', curY > 36);
+    const pAlpha = 1 - Math.exp(-14 * dt);
+    const mAlpha = 1 - Math.exp(-10 * dt);
+    const pyDiff = curScrollY - curParY;
+    const mxDiff = mx - curMx;
+    const myDiff = my - curMy;
+    curParY += pyDiff * pAlpha;
+    curMx += mxDiff * mAlpha;
+    curMy += myDiff * mAlpha;
 
-    if (Math.abs(dy) > 0.35 || Math.abs(dmx) > 0.002 || Math.abs(dmy) > 0.002) {
+    for (let i = 0; i < parallaxLayers.length; i++) {
+      const item = parallaxLayers[i];
+      const m = sceneMetrics.get(item.section);
+      if (!m) continue;
+      const relTop = m.top - curParY;
+      if (relTop + m.height < -140 || relTop > vh + 140) continue;
+      const shiftX = curMx * item.speed * 28;
+      const shiftY = -relTop * item.speed;
+      if (item.lastX === null || Math.abs(shiftX - item.lastX) > 0.02 || Math.abs(shiftY - item.lastY) > 0.02) {
+        item.lastX = shiftX;
+        item.lastY = shiftY;
+        item.el.style.transform = `translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0)`;
+      }
+    }
+
+    const isScrolled = curParY > 36;
+    if (nav && isScrolled !== navScrolled) {
+      navScrolled = isScrolled;
+      nav.classList.toggle('scrolled', isScrolled);
+    }
+
+    if (drivingScroll || Math.abs(pyDiff) > 0.25 || Math.abs(mxDiff) > 0.0015 || Math.abs(myDiff) > 0.0015) {
       schedule();
+    } else {
+      lastNow = 0;
     }
   }
 
-  window.addEventListener('scroll', () => {
-    targetY = window.scrollY || 0;
+  // Silky 144Hz smooth wheel & anchor glide (yields cleanly on touch/scrollbar/keyboard)
+  const releaseSmoothScroll = () => {
+    drivingScroll = false;
+    curScrollY = window.scrollY || 0;
+    targetScrollY = curScrollY;
+  };
+
+  window.addEventListener('wheel', e => {
+    if (reducedMotion || e.ctrlKey || e.metaKey || e.deltaMode === 2) return;
+    const rawDelta = e.deltaMode === 1 ? e.deltaY * 34 : e.deltaY;
+    if (!rawDelta) return;
+    e.preventDefault();
+    if (!drivingScroll) {
+      curScrollY = window.scrollY || 0;
+      targetScrollY = curScrollY;
+    }
+    targetScrollY = clamp(targetScrollY + rawDelta, 0, maxScroll);
+    drivingScroll = true;
     schedule();
+  }, { passive: false });
+
+  window.addEventListener('scroll', () => {
+    if (!drivingScroll) {
+      curScrollY = window.scrollY || 0;
+      targetScrollY = curScrollY;
+      schedule();
+    }
   }, { passive: true });
+
+  window.addEventListener('touchstart', releaseSmoothScroll, { passive: true });
+  window.addEventListener('pointerdown', e => {
+    if (e.clientX > (document.documentElement.clientWidth || vw)) releaseSmoothScroll();
+  }, { passive: true });
+  window.addEventListener('keydown', e => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+      releaseSmoothScroll();
+    }
+  }, { passive: true });
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.getAttribute('href').slice(1);
+      const targetEl = id ? document.getElementById(id) : null;
+      if (!targetEl) return;
+      e.preventDefault();
+      measureScenes();
+      const m = sceneMetrics.get(targetEl);
+      targetScrollY = clamp(m ? m.top : targetEl.offsetTop, 0, maxScroll);
+      if (reducedMotion) {
+        window.scrollTo(0, targetScrollY);
+        releaseSmoothScroll();
+      } else {
+        curScrollY = window.scrollY || 0;
+        drivingScroll = true;
+        schedule();
+      }
+    });
+  });
 
   window.addEventListener('mousemove', e => {
-    const w = window.innerWidth || 1440;
-    const h = window.innerHeight || 900;
-    mx = (e.clientX / w - 0.5);
-    my = (e.clientY / h - 0.5);
+    mx = (e.clientX / vw - 0.5);
+    my = (e.clientY / vh - 0.5);
     schedule();
   }, { passive: true });
 
-  // ===== IntersectionObserver Staggered Reveals =====
-  const io = new IntersectionObserver(entries => {
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => {
+      measureScenes();
+      schedule();
+    });
+    ro.observe(document.documentElement);
+  }
+  window.addEventListener('resize', () => { measureScenes(); schedule(); }, { passive: true });
+  window.addEventListener('load', () => { measureScenes(); schedule(); }, { passive: true });
+
+  // ===== Visible-Scene Auto-Pause & IntersectionObserver Staggered Reveals =====
+  const sceneVisIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      en.target.classList.toggle('in-view', en.isIntersecting);
+    });
+  }, { rootMargin: '220px 0px' });
+  scenes.forEach(sc => sceneVisIO.observe(sc));
+
+  const revealIO = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (en.isIntersecting) {
         en.target.classList.add('is-visible');
-        io.unobserve(en.target);
+        revealIO.unobserve(en.target);
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
 
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // ===== Interactive Workspace Screenshot Switcher =====
+  // ===== Interactive Workspace Screenshot Switcher + Pre-Decode =====
   const pills = Array.from(document.querySelectorAll('.tab-pill'));
   const mockImg = document.getElementById('mockupImg');
   const mockTitle = document.getElementById('mockupTitle');
   const mockDesc = document.getElementById('mockupDesc');
+
+  const idleDecode = () => {
+    pills.forEach(p => {
+      if (!p.dataset.shot) return;
+      const im = new Image();
+      im.src = p.dataset.shot;
+      if (im.decode) im.decode().catch(() => {});
+    });
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(idleDecode);
+  else setTimeout(idleDecode, 400);
 
   pills.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -188,13 +322,14 @@
         setTimeout(() => {
           mockImg.src = nextSrc;
           mockImg.style.opacity = '1';
-        }, 120);
+        }, 100);
       }
       if (mockTitle) mockTitle.textContent = btn.dataset.title || '';
       if (mockDesc) mockDesc.textContent = btn.dataset.desc || '';
     });
   });
 
+  measureScenes();
   schedule();
   loadLatestReleases();
 })();

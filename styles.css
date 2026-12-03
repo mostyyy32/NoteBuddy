@@ -15,7 +15,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background: var(--bg-deep);
   color: var(--text-main);
 }
@@ -71,9 +70,9 @@ code {
 
 .site-nav.scrolled {
   padding: 13px clamp(20px, 5vw, 64px);
-  background: rgba(12, 13, 36, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(12, 13, 36, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom-color: rgba(255, 255, 255, 0.09);
 }
 
@@ -146,11 +145,12 @@ code {
   transform: translateY(-1px);
 }
 
-/* ===== Shared Scene Staging & Multi-Plane Parallax ===== */
+/* ===== Shared Scene Staging & Multi-Plane 144Hz GPU Parallax ===== */
 .scene {
   position: relative;
   width: 100%;
   overflow: hidden;
+  contain: layout paint style;
 }
 
 .stage {
@@ -158,6 +158,19 @@ code {
   inset: 0;
   pointer-events: none;
   z-index: 1;
+  contain: layout paint style;
+}
+
+.scene:not(.in-view) * {
+  animation-play-state: paused !important;
+}
+
+.layer,
+.clouds-wrap,
+.fireflies,
+.sun-glow {
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
 }
 
 .layer {
@@ -187,12 +200,17 @@ code {
   position: absolute;
   left: 48%;
   top: 16%;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.sun-orb {
   width: min(680px, 70vw);
   height: min(680px, 70vw);
   transform: translate3d(-50%, 0, 0);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 224, 158, 0.56) 0%, rgba(248, 152, 128, 0.22) 45%, rgba(248, 152, 128, 0) 72%);
-  will-change: transform;
 }
 
 .clouds-wrap {
@@ -229,8 +247,13 @@ code {
   top: auto;
   height: 220px;
   bottom: -6px;
+}
+
+.reeds-sway {
+  transform-box: fill-box;
   transform-origin: bottom center;
   animation: reedSway 7s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-content {
@@ -337,11 +360,11 @@ code {
 }
 
 .btn-android {
-  background: rgba(17, 16, 48, 0.62);
+  background: rgba(17, 16, 48, 0.72);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.36);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .btn-android:hover {
@@ -416,8 +439,9 @@ code {
   background: linear-gradient(180deg, #130e32 0%, #102046 52%, #0c1738 100%);
 }
 
-.wf-streaks line {
-  animation: wfFall 2.2s linear infinite;
+.wf-streaks {
+  animation: wfFall 1.8s linear infinite;
+  will-change: transform, opacity;
 }
 
 .story-grid {
@@ -445,13 +469,11 @@ code {
 }
 
 .floating-shot-card {
-  background: rgba(13, 21, 46, 0.72);
-  border: 1px solid rgba(103, 232, 249, 0.24);
+  background: linear-gradient(155deg, rgba(16, 26, 56, 0.92), rgba(10, 16, 38, 0.94));
+  border: 1px solid rgba(103, 232, 249, 0.28);
   border-radius: 18px;
   padding: 16px;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 24px 60px rgba(3, 8, 24, 0.55);
+  box-shadow: 0 24px 54px rgba(3, 8, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   margin-bottom: 24px;
 }
 
@@ -588,14 +610,13 @@ code {
 }
 
 .mockup-glass {
-  background: rgba(12, 16, 38, 0.78);
+  background: linear-gradient(155deg, rgba(16, 22, 50, 0.92), rgba(10, 14, 32, 0.95));
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 20px;
   padding: 14px;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 28px 70px rgba(2, 6, 23, 0.68);
-  transition: transform 0.35s ease;
+  box-shadow: 0 28px 64px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .mockup-glass:hover {
@@ -952,8 +973,8 @@ code {
 }
 
 @keyframes reedSway {
-  0% { transform: skewX(-1.2deg); }
-  100% { transform: skewX(1.2deg); }
+  0% { transform: skewX(-1.1deg) translateZ(0); }
+  100% { transform: skewX(1.1deg) translateZ(0); }
 }
 
 @keyframes mistPulse {
@@ -962,9 +983,9 @@ code {
 }
 
 @keyframes wfFall {
-  0% { stroke-dashoffset: 0; opacity: 0.45; }
+  0% { transform: translate3d(0, -18px, 0); opacity: 0.42; }
   50% { opacity: 0.78; }
-  100% { stroke-dashoffset: -40; opacity: 0.45; }
+  100% { transform: translate3d(0, 26px, 0); opacity: 0.42; }
 }
 
 @keyframes ffFloat {
