@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#140e2d">
+  <title>NoteBuddy — 144Hz Study Studio &amp; PDF Note-Taking for PC &amp; Android</title>
+  <meta name="description" content="Download NoteBuddy for Windows PC and Android. Experience 144Hz ultra-low-latency stylus ink, smart shape recognition, Highlighter 2.0, and Word-style PDF editing.">
+  <meta property="og:title" content="NoteBuddy — 144Hz Study Studio for PC &amp; Android">
+  <meta property="og:description" content="Ultra-smooth ink, smart shapes, Word-style PDF editing, and instant GitHub updates for Windows &amp; Android.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Pinned Glass Header -->
+  <header class="site-nav" id="siteNav">
+    <a href="#hero" class="nav-brand">
+      <img src="assets/icon.svg" alt="NoteBuddy Logo" class="nav-logo">
+      <span>NoteBuddy</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#flow">Flow</a>
+      <a href="#workspace">Workspace</a>
+      <a href="#features">Features</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+    <a href="#download" class="nav-cta">Download</a>
+  </header>
+
+  <main>
+    <!-- SCENE 1: SUNSET-INDIGO MOUNTAIN HERO -->
+    <section class="scene hero-scene" id="hero">
+      <div class="stage" aria-hidden="true">
+        <div class="sky-backdrop hero-sky"></div>
+        <div class="sun-glow" data-parallax="0.06"></div>
+
+        <!-- Subtle stars & upper dusk -->
+        <svg class="layer layer-stars" data-parallax="0.05" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <g fill="#ffffff" opacity="0.55">
+            <circle cx="140" cy="90" r="1.4"/><circle cx="290" cy="60" r="1.1"/><circle cx="460" cy="110" r="1.6"/>
+            <circle cx="620" cy="52" r="1.2"/><circle cx="840" cy="88" r="1.5"/><circle cx="1180" cy="70" r="1.3"/>
+            <circle cx="1310" cy="128" r="1.7"/><circle cx="980" cy="48" r="1.0"/><circle cx="210" cy="165" r="1.2"/>
+          </g>
+        </svg>
+
+        <!-- Distant twilight mountain ridges -->
+        <svg class="layer layer-far-peaks" data-parallax="0.12" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="farPeakGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#68458f" stop-opacity="0.78"/>
+              <stop offset="100%" stop-color="#2c1d52" stop-opacity="0.96"/>
+            </linearGradient>
+          </defs>
+          <path d="M-40 700 L180 540 L370 610 L620 440 L890 560 L1140 430 L1480 610 L1480 920 L-40 920 Z" fill="url(#farPeakGrad)"/>
+        </svg>
+
+        <!-- Main Luminous Golden-Rose Peak -->
+        <svg class="layer layer-main-peak" data-parallax="0.18" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="sunPeakLit" x1="0.3" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#ffd59e"/>
+              <stop offset="32%" stop-color="#f59a82"/>
+              <stop offset="72%" stop-color="#9e4e85"/>
+              <stop offset="100%" stop-color="#3c2666"/>
+            </linearGradient>
+            <linearGradient id="sunPeakShadow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5d387a"/>
+              <stop offset="100%" stop-color="#211644"/>
+            </linearGradient>
+          </defs>
+          <!-- Shadowed left ridge & sunlit faceted slope -->
+          <path d="M290 730 L640 480 L915 165 L1290 560 L1460 720 L1460 920 L290 920 Z" fill="url(#sunPeakLit)"/>
+          <path d="M290 730 L640 480 L915 165 L865 360 L750 510 L790 660 L540 760 Z" fill="url(#sunPeakShadow)" opacity="0.82"/>
+          <path d="M915 165 L1035 330 L960 440 L1075 560 L980 680 L865 360 Z" fill="#ffdfb0" opacity="0.24"/>
+        </svg>
+
+        <!-- Mid clouds + Animated Birds -->
+        <div class="clouds-wrap" data-parallax="0.22">
+          <svg class="cloud cloud-1" viewBox="0 0 540 120">
+            <path d="M20 90 Q95 30 190 62 Q270 15 365 55 Q445 32 520 88 Z" fill="rgba(255,224,210,0.28)"/>
+          </svg>
+          <svg class="cloud cloud-2" viewBox="0 0 640 130">
+            <path d="M10 100 Q120 45 250 75 Q370 18 490 68 Q570 42 630 100 Z" fill="rgba(255,240,235,0.22)"/>
+          </svg>
+        </div>
+
+        <svg class="layer layer-birds" data-parallax="0.26" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <g transform="translate(160,-28)">
+          <g class="birds-flock" fill="none" stroke="#fff5eb" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
+            <path d="M475 292 q8 -8 16 0 q8 -8 16 0"/>
+            <path d="M518 274 q7 -7 14 0 q7 -7 14 0"/>
+            <path d="M558 302 q6 -6 12 0 q6 -6 12 0"/>
+            <path d="M610 264 q9 -9 18 0 q9 -9 18 0"/>
+            <path d="M662 288 q7 -7 14 0 q7 -7 14 0"/>
+            <path d="M720 258 q8 -8 16 0 q8 -8 16 0"/>
+            <path d="M770 282 q6 -6 12 0 q6 -6 12 0"/>
+          </g>
+          </g>
+        </svg>
+
+        <!-- Reflective Twilight Lake + Foreground Cliffs & Traveler with Stylus -->
+        <svg class="layer layer-lake" data-parallax="0.16" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="lakeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3c2a6b"/>
+              <stop offset="48%" stop-color="#764b84"/>
+              <stop offset="100%" stop-color="#221747"/>
+            </linearGradient>
+            <linearGradient id="waterShimmer" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffb899" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#ffd8b5" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#ffb899" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="685" width="1440" height="225" fill="url(#lakeGrad)"/>
+          <ellipse cx="430" cy="765" rx="340" ry="34" fill="url(#waterShimmer)"/>
+          <rect x="260" y="756" width="210" height="4" rx="2" fill="#ffe6cb" opacity="0.45"/>
+          <rect x="310" y="782" width="150" height="3" rx="1.5" fill="#ffe6cb" opacity="0.32"/>
+          <path d="M0 740 Q180 715 390 735 T820 755 L820 910 L0 910 Z" fill="#171036" opacity="0.65"/>
+        </svg>
+
+        <!-- Right Foreground Cliff & Study Traveler -->
+        <svg class="layer layer-cliff-traveler" data-parallax="0.30" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="cliffGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#25194c"/>
+              <stop offset="100%" stop-color="#110b29"/>
+            </linearGradient>
+            <linearGradient id="cloakGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f79f66"/>
+              <stop offset="100%" stop-color="#9e3954"/>
+            </linearGradient>
+          </defs>
+          <!-- Cliff silhouette -->
+          <path d="M810 905 L915 730 L1085 690 L1320 650 L1460 675 L1460 910 Z" fill="url(#cliffGrad)"/>
+          <path d="M890 905 L1035 760 L1250 715 L1460 735 L1460 910 Z" fill="#120c2c"/>
+
+          <!-- Study Traveler on cliff looking out, holding glowing stylus -->
+          <g transform="translate(1070, 505)">
+            <!-- Cloak & flowing cape -->
+            <path d="M44 68 C16 115 -14 152 -24 196 L88 196 C92 146 84 96 66 64 Z" fill="url(#cloakGrad)"/>
+            <path d="M48 70 C28 110 8 148 2 192 L40 192 Z" fill="#46224e" opacity="0.55"/>
+            <!-- Scarf & warm highlight -->
+            <path d="M36 58 Q58 50 76 62 Q64 78 40 72 Z" fill="#ffd28a"/>
+            <!-- Straw/Study hat + silhouette head -->
+            <circle cx="56" cy="48" r="13" fill="#2c1942"/>
+            <ellipse cx="56" cy="40" rx="34" ry="8.5" transform="rotate(-10 56 40)" fill="#f8b670"/>
+            <path d="M41 36 Q56 14 70 36 Z" fill="#e68c52"/>
+            <!-- Glowing Stylus held cleanly -->
+            <line x1="8" y1="126" x2="108" y2="78" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="109" cy="77" r="6" fill="#38bdf8" opacity="0.85"/>
+          </g>
+        </svg>
+
+        <!-- Gentle Swaying Foreground Reeds / Grass -->
+        <svg class="layer layer-reeds" data-parallax="0.38" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
+          <g fill="#0c0820">
+            <path d="M0 240 L0 165 Q22 185 45 240 Z"/>
+            <path d="M30 240 Q42 150 62 120 Q56 178 72 240 Z"/>
+            <path d="M120 240 Q138 165 155 135 Q148 188 165 240 Z"/>
+            <path d="M210 240 Q222 180 236 155 Q232 200 245 240 Z"/>
+            <path d="M980 240 Q1002 148 1030 92 Q1016 170 1034 240 Z"/>
+            <path d="M1040 240 Q1068 158 1094 110 Q1078 175 1098 240 Z"/>
+            <path d="M1140 240 Q1165 135 1196 82 Q1180 165 1196 240 Z"/>
+            <path d="M1260 240 Q1290 155 1322 108 Q1302 182 1322 240 Z"/>
+            <path d="M1355 240 Q1388 140 1425 95 Q1405 180 1440 240 Z"/>
+            <rect x="0" y="212" width="1440" height="32"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Foreground Editorial Stack (VISITE Layout) -->
+      <div class="hero-content container">
+        <div class="hero-copy">
+          <div class="eyebrow reveal is-visible">
+            <span class="eyebrow-arrow">→</span>
+            <span>Study beyond boundaries · Crafted for Windows PC &amp; Android</span>
+          </div>
+
+          <div class="display-lockup reveal is-visible">
+            <h1 class="hero-display">NOTEBUDDY</h1>
+            <svg class="title-mist" viewBox="0 0 600 90" aria-hidden="true">
+              <path d="M0 72 Q120 28 250 56 Q370 22 490 54 Q555 40 600 68 L600 90 L0 90 Z" fill="rgba(255,222,226,0.16)"/>
+            </svg>
+          </div>
+
+          <p class="hero-lead reveal is-visible">
+            A calm, 144Hz digital study studio built for serious note-takers. Write effortlessly with Graphic Pencil or Huawei M-Pencil, annotate PDFs like a Word document, and sync notes cleanly across your PC and tablet.
+          </p>
+
+          <div class="hero-actions reveal is-visible">
+            <a class="btn-download btn-pc" data-dl="pc" href="https://github.com/mostyyy32/NoteBuddy-PC/releases/latest">
+              <svg class="btn-os-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 5.4L10.8 4.3V11.4H3V5.4ZM11.7 4.2L21 2.9V11.4H11.7V4.2ZM3 12.3H10.8V19.6L3 18.5V12.3ZM11.7 12.3H21V21L11.7 19.7V12.3Z"/>
+              </svg>
+              <span class="btn-label">Download for PC</span>
+              <span class="ver-pill" data-ver="pc">Latest</span>
+              <span class="btn-arrow">→</span>
+            </a>
+
+            <a class="btn-download btn-android" data-dl="android" href="https://github.com/mostyyy32/NoteBuddy-Android/releases/latest">
+              <svg class="btn-os-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18A10.92 10.92 0 001 18h22a10.92 10.92 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
+              </svg>
+              <span class="btn-label">Download for Android</span>
+              <span class="ver-pill" data-ver="android">Latest</span>
+              <span class="btn-arrow">↓</span>
+            </a>
+          </div>
+
+          <div class="hero-feedback reveal is-visible">
+            <span>Have comments, bug reports, or feature ideas?</span>
+            <a href="https://github.com/mostyyy32/NoteBuddy-PC/issues" target="_blank" rel="noopener">PC Issues ↗</a>
+            <span class="sep-dot">·</span>
+            <a href="https://github.com/mostyyy32/NoteBuddy-Android/issues" target="_blank" rel="noopener">Android Issues ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: WATERFALL CANYON (TRANQUILITY RIGHT-ALIGNED STORY) -->
+    <section class="scene waterfall-scene" id="flow">
+      <div class="stage" aria-hidden="true">
+        <div class="waterfall-backdrop"></div>
+
+        <!-- Luminous Cyan Waterfall + Dark Cliffs -->
+        <svg class="layer layer-waterfall" data-parallax="0.14" viewBox="0 0 1440 960" preserveAspectRatio="xMinYMid slice">
+          <defs>
+            <linearGradient id="wfBeam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c4f1ff" stop-opacity="0.92"/>
+              <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.82"/>
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.28"/>
+            </linearGradient>
+            <radialGradient id="wfMist" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.62"/>
+              <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="canyonDark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#191642"/>
+              <stop offset="100%" stop-color="#0a0d22"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Background cliffs flanking the falls -->
+          <path d="M0 0 L310 0 L280 780 L0 850 Z" fill="#17143b"/>
+          <path d="M470 0 L900 0 L760 410 L550 740 L440 740 Z" fill="url(#canyonDark)" opacity="0.88"/>
+
+          <!-- Cascading Waterfall Stream -->
+          <path d="M275 -10 L465 -10 L515 740 L245 740 Z" fill="url(#wfBeam)"/>
+          <g class="wf-streaks" stroke="#e0f9ff" stroke-linecap="round" opacity="0.65">
+            <line x1="315" y1="40" x2="310" y2="260" stroke-width="6"/>
+            <line x1="375" y1="90" x2="375" y2="390" stroke-width="9"/>
+            <line x1="425" y1="20" x2="435" y2="320" stroke-width="5"/>
+            <line x1="342" y1="310" x2="338" y2="620" stroke-width="7"/>
+            <line x1="408" y1="360" x2="418" y2="660" stroke-width="8"/>
+          </g>
+          <ellipse cx="385" cy="725" rx="310" ry="95" fill="url(#wfMist)"/>
+        </svg>
+
+        <!-- Foreground Canyon Rocks + Sketching Scholar -->
+        <svg class="layer layer-wf-foreground" data-parallax="0.24" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMax slice">
+          <path d="M0 780 Q240 695 490 735 Q720 770 980 860 L1440 960 L0 960 Z" fill="#0d132e"/>
+          <path d="M520 795 Q760 725 1030 785 L1200 960 L480 960 Z" fill="#19163d"/>
+          <!-- Scholar sitting on rock writing with stylus -->
+          <g transform="translate(650, 620)">
+            <path d="M18 82 C10 112 4 134 22 145 L82 145 C84 114 70 84 44 74 Z" fill="#dc6a57"/>
+            <circle cx="48" cy="56" r="12" fill="#2c183c"/>
+            <ellipse cx="48" cy="48" rx="28" ry="7" transform="rotate(8 48 48)" fill="#f6aa6e"/>
+            <!-- Glowing Tablet -->
+            <rect x="64" y="102" width="48" height="32" rx="5" transform="rotate(-14 64 102)" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+            <line x1="58" y1="88" x2="90" y2="108" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container story-grid story-right">
+        <div class="story-spacer"></div>
+        <div class="story-col">
+          <h2 class="story-title reveal">Tranquility in Every Stroke</h2>
+          <p class="story-text reveal">
+            Built with an O(1) incremental live ink engine that keeps latency whisper-low on Windows Graphic Pencil and Huawei M-Pencil. Automatic Stylus-Only palm rejection lets your hand rest naturally while 1-finger inertia scrolling, 2-finger tap Undo, and 3-finger Redo keep you moving without breaking focus.
+          </p>
+
+          <div class="floating-shot-card reveal">
+            <div class="shot-badge-row">
+              <span class="pill-tag">Highlighter 2.0 &amp; Pen Studio</span>
+              <span class="pill-tag accent">Smart Shape Snap</span>
+            </div>
+            <div class="shot-frame-sm">
+              <img src="assets/pen-studio-shot.png" alt="NoteBuddy SoftPaint Pen & Nib Studio" loading="lazy">
+            </div>
+            <p class="shot-caption">
+              5 tactile pen nibs, Chisel &amp; Rounded highlighters, and instant geometry snapping with corner resize handles.
+            </p>
+          </div>
+
+          <a href="#workspace" class="dash-link reveal">
+            <span class="dash-bar"></span>
+            <span>Explore Workspace</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: BIOLUMINESCENT TWILIGHT GLADE (BIODIVERSITY LEFT-ALIGNED WORKSPACE) -->
+    <section class="scene forest-scene" id="workspace">
+      <div class="stage" aria-hidden="true">
+        <div class="forest-backdrop"></div>
+
+        <!-- Twilight trees silhouette on right -->
+        <svg class="layer layer-canopy" data-parallax="0.14" viewBox="0 0 1440 960" preserveAspectRatio="xMaxYMid slice">
+          <g fill="#23194f" opacity="0.58">
+            <path d="M1120 0 Q1060 280 1120 560 T1090 960 L1460 960 L1460 0 Z"/>
+            <ellipse cx="1050" cy="240" rx="180" ry="120"/>
+            <ellipse cx="1220" cy="420" rx="220" ry="160"/>
+          </g>
+        </svg>
+
+        <!-- Glowing floating fireflies / spores -->
+        <div class="fireflies" data-parallax="0.24">
+          <span class="ff f1"></span><span class="ff f2"></span><span class="ff f3"></span>
+          <span class="ff f4"></span><span class="ff f5"></span><span class="ff f6"></span>
+        </div>
+
+        <!-- Foreground Ferns (Bottom Left) -->
+        <svg class="layer layer-ferns" data-parallax="0.30" viewBox="0 0 1440 420" preserveAspectRatio="xMinYMax slice">
+          <g fill="#0c1532">
+            <path d="M-20 420 Q40 240 160 150 Q110 290 120 420 Z"/>
+            <path d="M60 420 Q130 265 260 205 Q190 320 205 420 Z" fill="#14234a"/>
+            <path d="M170 420 Q235 300 350 265 Q275 350 285 420 Z"/>
+            <rect x="0" y="390" width="1440" height="35" fill="#080d1d"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container story-grid story-left">
+        <div class="story-col">
+          <h2 class="story-title reveal">Organized by Design</h2>
+          <p class="story-text reveal">
+            Keep every lecture, chapter, and PDF spotless inside a liquid-glass workspace. Organize notes into color-coded Subjects and Folders, switch open notebooks with top tabs, pick from Christmas, Dark, or Light themes, and edit any PDF word directly using 19 curated typing fonts.
+          </p>
+
+          <div class="showcase-tabs reveal" role="tablist" aria-label="App Showcase Views">
+            <button type="button" class="tab-pill active" data-shot="assets/library-shot.jpg" data-title="Studio Library &amp; Subjects" data-desc="Filter chips, custom themes, pinned notes, Grid/List sorting, and cozy study buddy.">Studio Library</button>
+            <button type="button" class="tab-pill" data-shot="assets/pdf-studio-shot.png" data-title="Word-Style Edit PDF Mode" data-desc="Click any word in an imported PDF to edit inline with 19 fonts, Bold/Italic/Underline &amp; alignment.">Edit PDF Mode</button>
+            <button type="button" class="tab-pill" data-shot="assets/pen-studio-shot.png" data-title="Pen Nib &amp; Ink Studio" data-desc="Fountain, Calligraphy, SoftPaint, Fineliner, and Ballpoint nibs with quick presets &amp; custom color wheel.">Pen Studio</button>
+            <button type="button" class="tab-pill" data-shot="assets/bento-shot.jpg" data-title="Complete Study Bento" data-desc="Multi-tab notebooks, Folders, Word PDF ribbon, and 144Hz Graphic Pencil support.">Feature Bento</button>
+          </div>
+
+          <a href="#download" class="dash-link reveal">
+            <span class="dash-bar"></span>
+            <span>Get NoteBuddy Now</span>
+          </a>
+        </div>
+
+        <div class="mockup-stage reveal" data-parallax="0.06">
+          <div class="mockup-glass">
+            <div class="mockup-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-title" id="mockupTitle">Studio Library &amp; Subjects</div>
+            </div>
+            <div class="mockup-screen">
+              <img id="mockupImg" src="assets/library-shot.jpg" alt="NoteBuddy Studio Interface Preview">
+            </div>
+            <div class="mockup-foot" id="mockupDesc">
+              Filter chips, custom themes, pinned notes, Grid/List sorting, and cozy study buddy.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: CAPABILITIES GRID & DEDICATED DOWNLOAD SECTION -->
+    <section class="scene features-download-scene" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">BUILT FOR SPEED &amp; CLARITY</span>
+          <h2 class="section-title">Everything Your Study Setup Needs</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feat-card reveal">
+            <div class="feat-icon">⚡</div>
+            <h3>144Hz Solid Ink Engine</h3>
+            <p>O(1) incremental live stroke rendering tuned for Windows Graphic Pencil and Huawei M-Pencil with hardware pressure &amp; tilt sensing.</p>
+          </article>
+          <article class="feat-card reveal">
+            <div class="feat-icon">📄</div>
+            <h3>Word-Style PDF Studio</h3>
+            <p>Import lectures and click any PDF word to edit inline with automatic color/background matching and 19 crisp typing fonts.</p>
+          </article>
+          <article class="feat-card reveal">
+            <div class="feat-icon">📐</div>
+            <h3>Shape Recognition &amp; Lasso</h3>
+            <p>Draw rough squares, circles, triangles, pentagons, or stars to snap them straight—then resize with corner handles, move, or recolor.</p>
+          </article>
+          <article class="feat-card reveal">
+            <div class="feat-icon">🖍️</div>
+            <h3>Highlighter 2.0 Studio</h3>
+            <p>Switch effortlessly between Flat Chisel and Rounded Pen-like highlighter tips, millimeter sizing, straight-line lock, and two-tone swatches.</p>
+          </article>
+          <article class="feat-card reveal">
+            <div class="feat-icon">🗂️</div>
+            <h3>Subjects, Folders &amp; Book Mode</h3>
+            <p>Group notebooks cleanly inside color-coded Folders, open multiple notes in top tabs, or flip pages in double-sided 3D Book Mode.</p>
+          </article>
+          <article class="feat-card reveal">
+            <div class="feat-icon">🔄</div>
+            <h3>Automatic GitHub Updates</h3>
+            <p>Both Desktop and Android builds check NoteBuddy's official locked GitHub channel so updates apply in one tap with all notes preserved.</p>
+          </article>
+        </div>
+
+        <!-- DEDICATED DOWNLOAD SANCTUARY -->
+        <div class="download-sanctuary" id="download">
+          <div class="section-head reveal">
+            <span class="section-kicker">OFFICIAL RELEASES · ALL RIGHTS RESERVED</span>
+            <h2 class="section-title">Download NoteBuddy</h2>
+            <p class="section-sub">Choose your platform below. Both buttons link directly to the latest verified release on GitHub.</p>
+          </div>
+
+          <div class="dl-cards">
+            <!-- PC CARD -->
+            <div class="dl-card reveal">
+              <div class="dl-card-top">
+                <div class="dl-os-badge pc-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3 5.4L10.8 4.3V11.4H3V5.4ZM11.7 4.2L21 2.9V11.4H11.7V4.2ZM3 12.3H10.8V19.6L3 18.5V12.3ZM11.7 12.3H21V21L11.7 19.7V12.3Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>NoteBuddy for Windows PC</h3>
+                  <p class="dl-meta" data-meta="pc">Windows 10 / 11 · Portable 144Hz Studio</p>
+                </div>
+                <span class="ver-pill solid-pill" data-ver="pc">Latest</span>
+              </div>
+              <ul class="dl-bullets">
+                <li>Extract zip and run <code>NoteBuddy.exe</code> immediately</li>
+                <li>Windows Graphic Pencil pressure, hover cursor &amp; tail eraser</li>
+                <li>Verified SHA-256 checksum included in Release notes</li>
+              </ul>
+              <div class="dl-card-actions">
+                <a class="btn-download btn-pc btn-block" data-dl="pc" href="https://github.com/mostyyy32/NoteBuddy-PC/releases/latest">
+                  <span>Download for PC (Windows)</span>
+                  <span class="btn-arrow">→</span>
+                </a>
+                <div class="dl-sub-links">
+                  <a href="https://github.com/mostyyy32/NoteBuddy-PC/releases/latest" target="_blank" rel="noopener">Release Notes &amp; SHA-256</a>
+                  <span>·</span>
+                  <a href="https://github.com/mostyyy32/NoteBuddy-PC/issues" target="_blank" rel="noopener">Report PC Issue</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- ANDROID CARD -->
+            <div class="dl-card reveal">
+              <div class="dl-card-top">
+                <div class="dl-os-badge and-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18A10.92 10.92 0 001 18h22a10.92 10.92 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3>NoteBuddy for Android</h3>
+                  <p class="dl-meta" data-meta="android">Android 7.0+ · Optimized for Huawei M-Pencil</p>
+                </div>
+                <span class="ver-pill solid-pill" data-ver="android">Latest</span>
+              </div>
+              <ul class="dl-bullets">
+                <li>Tap APK to install or update cleanly without losing notes</li>
+                <li>Auto Stylus-Only palm rejection + 2/3-finger Undo/Redo</li>
+                <li>Verified SHA-256 checksum included in Release notes</li>
+              </ul>
+              <div class="dl-card-actions">
+                <a class="btn-download btn-android btn-block" data-dl="android" href="https://github.com/mostyyy32/NoteBuddy-Android/releases/latest">
+                  <span>Download for Android (APK)</span>
+                  <span class="btn-arrow">↓</span>
+                </a>
+                <div class="dl-sub-links">
+                  <a href="https://github.com/mostyyy32/NoteBuddy-Android/releases/latest" target="_blank" rel="noopener">Release Notes &amp; SHA-256</a>
+                  <span>·</span>
+                  <a href="https://github.com/mostyyy32/NoteBuddy-Android/issues" target="_blank" rel="noopener">Report Android Issue</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FEEDBACK & COMMENTS INVITE -->
+          <div class="feedback-bar reveal" id="feedback">
+            <div class="fb-copy">
+              <strong>Questions, comments, or feature suggestions?</strong>
+              <span>Open an Issue or start a Discussion directly on GitHub—everyone is welcome to share feedback.</span>
+            </div>
+            <div class="fb-links">
+              <a class="fb-pill" href="https://github.com/mostyyy32/NoteBuddy-PC/issues" target="_blank" rel="noopener">PC GitHub Issues ↗</a>
+              <a class="fb-pill" href="https://github.com/mostyyy32/NoteBuddy-Android/issues" target="_blank" rel="noopener">Android GitHub Issues ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.svg" alt="" class="footer-logo">
+        <span>Made by Mosty · Copyright © 2026 NoteBuddy. All Rights Reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/mostyyy32/NoteBuddy-PC" target="_blank" rel="noopener">NoteBuddy-PC</a>
+        <a href="https://github.com/mostyyy32/NoteBuddy-Android" target="_blank" rel="noopener">NoteBuddy-Android</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
