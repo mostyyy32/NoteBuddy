@@ -5,19 +5,19 @@
     pc: {
       owner: 'mostyyy32',
       repo: 'NoteBuddy-PC',
-      fallbackUrl: 'https://github.com/mostyyy32/NoteBuddy-PC/releases/latest',
+      fallbackUrl: 'https://github.com/mostyyy32/NoteBuddy-PC/releases/download/v1.7.5/NoteBuddy-PC-v1.7.5-Windows.zip',
       matchAsset: name => /\.zip$/i.test(name) || /\.exe$/i.test(name)
     },
     android: {
       owner: 'mostyyy32',
       repo: 'NoteBuddy-Android',
-      fallbackUrl: 'https://github.com/mostyyy32/NoteBuddy-Android/releases/latest',
+      fallbackUrl: 'https://github.com/mostyyy32/NoteBuddy-Android/releases/download/v1.7.5/NoteBuddy-v1.7.5.apk',
       matchAsset: name => /\.apk$/i.test(name)
     }
   };
 
-  const CACHE_KEY = 'nb_release_cache_v2';
-  const CACHE_TTL = 5 * 60 * 1000;
+  const CACHE_KEY = 'nb_release_cache_v175_2';
+  const CACHE_TTL = 60 * 1000;
 
   const formatBytes = bytes => {
     if (!bytes || bytes <= 0) return '';
@@ -28,7 +28,7 @@
   function applyReleaseUI(platform, info) {
     const cfg = REPOS[platform];
     const url = (info && info.url) || cfg.fallbackUrl;
-    const version = (info && info.version) || 'Latest';
+    const version = (info && info.version) || 'v1.7.5';
     const sizeTxt = info && info.size ? ` · ${info.size}` : '';
 
     document.querySelectorAll(`[data-dl="${platform}"]`).forEach(el => {
@@ -45,7 +45,7 @@
       } else {
         el.textContent = info && info.version
           ? `Latest ${version}${sizeTxt} · Signed Android APK`
-          : 'Android 7.0+ · Optimized for Huawei M-Pencil';
+          : 'Android 7.0+ · Samsung S Pen & Huawei M-Pencil';
       }
     });
   }
@@ -54,7 +54,7 @@
     const cfg = REPOS[platform];
     const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/releases/latest`;
     try {
-      const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+      const res = await fetch(apiUrl, { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' } });
       if (!res.ok) return null;
       const data = await res.json();
       const assets = Array.isArray(data.assets) ? data.assets : [];
