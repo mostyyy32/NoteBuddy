@@ -107,7 +107,8 @@ code {
   transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: #ffffff;
 }
 
@@ -124,7 +125,8 @@ code {
   transition: transform 0.24s ease;
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
   transform: scaleX(1);
 }
 
@@ -501,17 +503,20 @@ code {
 .shot-frame-sm {
   overflow: hidden;
   border-radius: 12px;
-  max-height: 250px;
+  max-height: 290px;
   display: flex;
   justify-content: center;
-  background: #0b1124;
+  align-items: center;
+  background: #0d1326;
+  padding: 6px;
 }
 
 .shot-frame-sm img {
   width: 100%;
+  max-height: 278px;
   height: auto;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .shot-caption {

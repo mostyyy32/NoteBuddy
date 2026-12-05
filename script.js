@@ -16,7 +16,7 @@
     }
   };
 
-  const CACHE_KEY = 'nb_release_cache_v1';
+  const CACHE_KEY = 'nb_release_cache_v2';
   const CACHE_TTL = 5 * 60 * 1000;
 
   const formatBytes = bytes => {
@@ -128,6 +128,26 @@
     lastY: null
   }));
 
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const navTargets = navLinks.map(a => {
+    const id = a.getAttribute('href').slice(1);
+    return { link: a, el: id ? document.getElementById(id) : null };
+  }).filter(x => x.el);
+  let lastActiveNav = '';
+  function updateActiveNavLink(scrollYPos) {
+    if (!navTargets.length) return;
+    const probe = scrollYPos + vh * 0.36;
+    let activeId = '';
+    for (let i = 0; i < navTargets.length; i++) {
+      const top = navTargets[i].el.getBoundingClientRect().top + (window.scrollY || 0);
+      if (probe >= top) activeId = navTargets[i].el.id;
+    }
+    if (activeId !== lastActiveNav) {
+      lastActiveNav = activeId;
+      navTargets.forEach(({ link, el }) => link.classList.toggle('active', el.id === activeId));
+    }
+  }
+
   let targetScrollY = window.scrollY || 0;
   let curScrollY = targetScrollY;
   let drivingScroll = false;
@@ -194,6 +214,7 @@
       navScrolled = isScrolled;
       nav.classList.toggle('scrolled', isScrolled);
     }
+    updateActiveNavLink(curParY);
 
     if (drivingScroll || Math.abs(pyDiff) > 0.25 || Math.abs(mxDiff) > 0.0015 || Math.abs(myDiff) > 0.0015) {
       schedule();
