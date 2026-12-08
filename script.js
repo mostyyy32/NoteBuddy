@@ -5,18 +5,18 @@
     pc: {
       owner: 'mostyyy32',
       repo: 'NoteBuddy-PC',
-      fallbackUrl: 'https://github.com/mostyyy32/NoteBuddy-PC/releases/download/v1.8.0/NoteBuddy-PC-v1.8.0-Windows.zip',
+      fallbackUrl: 'https://github.com/mostyyy32/NoteBuddy-PC/releases/download/v1.8.1/NoteBuddy-PC-v1.8.1-Windows.zip',
       matchAsset: name => /\.zip$/i.test(name) || /\.exe$/i.test(name)
     },
     android: {
       owner: 'mostyyy32',
       repo: 'NoteBuddy-Android',
-      fallbackUrl: 'https://github.com/mostyyy32/NoteBuddy-Android/releases/download/v1.8.0/NoteBuddy-v1.8.0.apk',
+      fallbackUrl: 'https://github.com/mostyyy32/NoteBuddy-Android/releases/download/v1.8.1/NoteBuddy-v1.8.1.apk',
       matchAsset: name => /\.apk$/i.test(name)
     }
   };
 
-  const CACHE_KEY = 'nb_release_cache_v180';
+  const CACHE_KEY = 'nb_release_cache_v181';
   const CACHE_TTL = 60 * 1000;
 
   const formatBytes = bytes => {
@@ -28,7 +28,7 @@
   function applyReleaseUI(platform, info) {
     const cfg = REPOS[platform];
     const url = (info && info.url) || cfg.fallbackUrl;
-    const version = (info && info.version) || 'v1.8.0';
+    const version = (info && info.version) || 'v1.8.1';
     const sizeTxt = info && info.size ? ` · ${info.size}` : '';
 
     document.querySelectorAll(`[data-dl="${platform}"]`).forEach(el => {
